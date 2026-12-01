@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "source": "Two_Names_Music_Village_3D_Assets.zip",
+  "coordinateSystem": {
+    "up": "Y",
+    "front": "+Z"
+  },
+  "assets": [
+    {
+      "id": "01_village_sky_panorama",
+      "label": "하늘과 언덕",
+      "category": "backgrounds",
+      "glb": "assets/village-3d/backgrounds/01_village_sky_panorama.glb",
+      "png": "assets/village-3d/backgrounds/01_village_sky_panorama.png",
+      "webp": "assets/village-3d/backgrounds/01_village_sky_panorama.webp",
+      "bytes": {
+        "glb": 1368360,
+        "png": 468112,
+        "webp": 21640
+      },
+      "sha256": {
+        "glb": "03956d43808f4f5ff60877dd9fe8e23988dc6748cbb02e07d3deeab8eceb384d",
+        "png": "e99e58173c2ef02709918604891be250b384df574bf2cff06c9c359df6e1dc5a"
+      },
+      "pngSize": [
+        1600,
+        900
+      ],
+      "webpSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "02_village_delivery_road",
+      "label": "마을 배달길",
+      "category": "backgrounds",
+      "glb": "assets/village-3d/backgrounds/02_village_delivery_road.glb",
+      "png": "assets/village-3d/backgrounds/02_village_delivery_road.png",
+      "webp": "assets/village-3d/backgrounds/02_village_delivery_road.webp",
+      "bytes": {
+        "glb": 1456684,
+        "png": 560256,
+        "webp": 36614
+      },
+      "sha256": {
+        "glb": "f69aef2033e206fc06c7bdc0e7cdd5fbb774799303a52a287bc4253d14a1934c",
+        "png": "40a6e770c3828857043f89d090d03547658cb8525b1d130b7ff42df3819665b5"
+      },
+      "pngSize": [
+        1600,
+        900
+      ],
+      "webpSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "03_post_office_interior",
+      "label": "우편 분류실",
+      "category": "backgrounds",
+      "glb": "assets/village-3d/backgrounds/03_post_office_interior.glb",
+      "png": "assets/village-3d/backgrounds/03_post_office_interior.png",
+      "webp": "assets/village-3d/backgrounds/03_post_office_interior.webp",
+      "bytes": {
+        "glb": 4144544,
+        "png": 976876,
+        "webp": 80508
+      },
+      "sha256": {
+        "glb": "3446e63dfa5f412f93ef81138897f00720fc46bfe74504126eee95f817b6ee2f",
+        "png": "f6a07137f6149c845c0aefe2280d1ea47b94a5eb1e4b326221643ea67aae7caf"
+      },
+      "pngSize": [
+        1600,
+        900
+      ],
+      "webpSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "village_painted_background",
+      "label": "마을 전경",
+      "category": "backgrounds",
+      "glb": "assets/village-3d/backgrounds/village_painted_background.glb",
+      "png": "assets/village-3d/backgrounds/village_painted_background.png",
+      "webp": "assets/village-3d/backgrounds/village_painted_background.webp",
+      "bytes": {
+        "glb": 4979700,
+        "png": 892318,
+        "webp": 73280
+      },
+      "sha256": {
+        "glb": "312f91d085e56ab4036df36d3be788ec650813fc79f36f64e47c44ceaddd5fb2",
+        "png": "6f7e00c9e19117cf5a04548afdf73edc92e682eb4eeca798fc720f8a87ee84cb"
+      },
+      "pngSize": [
+        1600,
+        900
+      ],
+      "webpSize": [
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "black-key-house",
+      "label": "검은 건반집",
+      "category": "buildings",
+      "glb": "assets/village-3d/buildings/black-key-house.glb",
+      "png": "assets/village-3d/buildings/black-key-house.png",
+      "webp": "assets/village-3d/buildings/black-key-house.webp",
+      "bytes": {
+        "glb": 1636716,
+        "png": 631676,
+        "webp": 26086
+      },
+      "sha256": {
+        "glb": "019f7a01949bbee487bb461f3eb88863e86cf6ff74af6e66884ea5d3bbd4a501",
+        "png": "fd3eb6ddd76423a8ffa7a10d90cbfddc6cc99a4f23596b69562665add3e8bbc8"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        384,
+        384
+      ],
+      "ui": "assets/village-3d/ui/black-key-house.webp",
+      "uiSize": [
+        256,
+        240
+      ],
+      "uiBytes": 19226
+    },
+    {
+      "id": "music-shop",
+      "label": "음악 상점",
+      "category": "buildings",
+      "glb": "assets/village-3d/buildings/music-shop.glb",
+      "png": "assets/village-3d/buildings/music-shop.png",
+      "webp": "assets/village-3d/buildings/music-shop.webp",
+      "bytes": {
+        "glb": 1763132,
+        "png": 614809,
+        "webp": 26584
+      },
+      "sha256": {
+        "glb": "169665bc9c5244e765fd3a74d371161391a2992d9d6ee691dfc2ca285b884c0e",
+        "png": "a2f2e510807153d8ad7202556e1e1d8bcf5dd9375f4176e43d055f4e5217f443"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        384,
+        384
+      ]
+    },
+    {
+      "id": "postal-sorting-house",
+      "label": "우편 분류소",
+      "category": "buildings",
+      "glb": "assets/village-3d/buildings/postal-sorting-house.glb",
+      "png": "assets/village-3d/buildings/postal-sorting-house.png",
+      "webp": "assets/village-3d/buildings/postal-sorting-house.webp",
+      "bytes": {
+        "glb": 1465024,
+        "png": 528153,
+        "webp": 23894
+      },
+      "sha256": {
+        "glb": "fdaa0f350d381981097e51c21b476c9907d67450475ee2e2cfbb4d6bdac53373",
+        "png": "4b7e28104a425024d787d6735c3bfa47cf66da5d135f137e678d25a88c1a4c53"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        384,
+        384
+      ]
+    },
+    {
+      "id": "village-post-office",
+      "label": "마을 우체국",
+      "category": "buildings",
+      "glb": "assets/village-3d/buildings/village-post-office.glb",
+      "png": "assets/village-3d/buildings/village-post-office.png",
+      "webp": "assets/village-3d/buildings/village-post-office.webp",
+      "bytes": {
+        "glb": 1761356,
+        "png": 621181,
+        "webp": 26720
+      },
+      "sha256": {
+        "glb": "9b876a48537d1fc03577bc15089e31fa1ac89b103afe98bab0d2d6fac1e4b183",
+        "png": "4c9d621c5ea6468433aa6514a8b267a7c7a0d95b038997cbd04d261aa2bc72a6"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        384,
+        384
+      ]
+    },
+    {
+      "id": "white-key-house",
+      "label": "흰 건반집",
+      "category": "buildings",
+      "glb": "assets/village-3d/buildings/white-key-house.glb",
+      "png": "assets/village-3d/buildings/white-key-house.png",
+      "webp": "assets/village-3d/buildings/white-key-house.webp",
+      "bytes": {
+        "glb": 1636464,
+        "png": 663324,
+        "webp": 27094
+      },
+      "sha256": {
+        "glb": "87abf8fc5981a8505e8c98589428ddc719915426ce5b36ac00eb3c71b5f4c97c",
+        "png": "2ced6314541ed8a01e6f665a7eaaa3f7422004b69150e279cdf4a18d494ef3fb"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        384,
+        384
+      ],
+      "ui": "assets/village-3d/ui/white-key-house.webp",
+      "uiSize": [
+        256,
+        240
+      ],
+      "uiBytes": 19950
+    },
+    {
+      "id": "address_book",
+      "label": "주소록",
+      "category": "props",
+      "glb": "assets/village-3d/props/address_book.glb",
+      "png": "assets/village-3d/props/address_book.png",
+      "webp": "assets/village-3d/props/address_book.webp",
+      "bytes": {
+        "glb": 179424,
+        "png": 456996,
+        "webp": 5092
+      },
+      "sha256": {
+        "glb": "8adadd7548e4ddb5b8ac44663a203c0012b4915ea1f25dedbb10e79803bd7c46",
+        "png": "0a515f7b5d5bb91f3b58a10690e222743f4e00b3fb888142c51c75b2d4f92fc7"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "delivery_satchel",
+      "label": "배달 가방",
+      "category": "props",
+      "glb": "assets/village-3d/props/delivery_satchel.glb",
+      "png": "assets/village-3d/props/delivery_satchel.png",
+      "webp": "assets/village-3d/props/delivery_satchel.webp",
+      "bytes": {
+        "glb": 384744,
+        "png": 385091,
+        "webp": 7086
+      },
+      "sha256": {
+        "glb": "761f261fab715fed88cf50d66134f5c98edbecb497fb0d132a2c756228fb2bb4",
+        "png": "c87f750d8fa9e022b9e9be96cee39036701bda5cdc4d1aed30de6fff00be8066"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "delivery_stamp",
+      "label": "우편 도장",
+      "category": "props",
+      "glb": "assets/village-3d/props/delivery_stamp.glb",
+      "png": "assets/village-3d/props/delivery_stamp.png",
+      "webp": "assets/village-3d/props/delivery_stamp.webp",
+      "bytes": {
+        "glb": 221764,
+        "png": 372767,
+        "webp": 6258
+      },
+      "sha256": {
+        "glb": "037d544a3ac9ab641b06ed5504cd5904dfb1d53cb6e4c5ebb3386d0d5e19f8a1",
+        "png": "de58ee935daad382d1b623944f584e7523bc729790a4a61edd8b28224db78127"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "envelope",
+      "label": "편지 봉투",
+      "category": "props",
+      "glb": "assets/village-3d/props/envelope.glb",
+      "png": "assets/village-3d/props/envelope.png",
+      "webp": "assets/village-3d/props/envelope.webp",
+      "bytes": {
+        "glb": 87608,
+        "png": 460659,
+        "webp": 5174
+      },
+      "sha256": {
+        "glb": "e2f292ef5b1af9ae2159487a8cfd1c7038db6505e9a1dc9ad598c0409b1df025",
+        "png": "8ae65a071aaa5c6e22e641b68e9a44fe008c5a94a5c5f4ae4449f49fc3a64b0e"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "flower_bush",
+      "label": "꽃덤불",
+      "category": "props",
+      "glb": "assets/village-3d/props/flower_bush.glb",
+      "png": "assets/village-3d/props/flower_bush.png",
+      "webp": "assets/village-3d/props/flower_bush.webp",
+      "bytes": {
+        "glb": 158660,
+        "png": 446121,
+        "webp": 8290
+      },
+      "sha256": {
+        "glb": "f5be2c5785d936be7b78cc43dd25c5c900377c4ac39bb2aa2538b127ff1c658c",
+        "png": "670a350cda355dc87c7b09aec3a87693e2250430a62ad14090697001fc7c193c"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "mailbox",
+      "label": "우체통",
+      "category": "props",
+      "glb": "assets/village-3d/props/mailbox.glb",
+      "png": "assets/village-3d/props/mailbox.png",
+      "webp": "assets/village-3d/props/mailbox.webp",
+      "bytes": {
+        "glb": 236480,
+        "png": 332403,
+        "webp": 5758
+      },
+      "sha256": {
+        "glb": "20161b073c7b80aa884f6d945db78153a1eb0e36a790162ba6364cd01d681e9d",
+        "png": "803b9a2ec8f1eb5d20a0f41b5718bec293ac3a0aee9c7b74806a48120c2a8337"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "nameplate_blank",
+      "label": "빈 문패",
+      "category": "props",
+      "glb": "assets/village-3d/props/nameplate_blank.glb",
+      "png": "assets/village-3d/props/nameplate_blank.png",
+      "webp": "assets/village-3d/props/nameplate_blank.webp",
+      "bytes": {
+        "glb": 102628,
+        "png": 436967,
+        "webp": 5268
+      },
+      "sha256": {
+        "glb": "71e1ab17f20cd1cda0c838d6f1e8d420bd7c2e96b3e7b31aab7df243233db1ae",
+        "png": "abe11bf456e903dad22874e89d8a7a6b513ad75fc577aa14c3853f138b5a6067"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "parcel",
+      "label": "소포",
+      "category": "props",
+      "glb": "assets/village-3d/props/parcel.glb",
+      "png": "assets/village-3d/props/parcel.png",
+      "webp": "assets/village-3d/props/parcel.webp",
+      "bytes": {
+        "glb": 125072,
+        "png": 617374,
+        "webp": 5918
+      },
+      "sha256": {
+        "glb": "e2d64c552a3f8120187abcaf3f2a1e4adc17e5dd9cf882ecdb1c65d121b6a2b8",
+        "png": "1b55983b9231065f796ee7d6853a39b40fcae4182a1d226f0e337fbf38d4b47d"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "village_tree",
+      "label": "마을 나무",
+      "category": "props",
+      "glb": "assets/village-3d/props/village_tree.glb",
+      "png": "assets/village-3d/props/village_tree.png",
+      "webp": "assets/village-3d/props/village_tree.webp",
+      "bytes": {
+        "glb": 111540,
+        "png": 290152,
+        "webp": 5850
+      },
+      "sha256": {
+        "glb": "b59c916e62315696a228cf8292b20fa3eab0025a01ae7030f1082ef4244857b8",
+        "png": "555ba169685a8450ff79b82abacf638eaa3a43be197e5c92aa89731b62ac4c27"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    },
+    {
+      "id": "wayfinding_sign_blank",
+      "label": "방향 표지판",
+      "category": "props",
+      "glb": "assets/village-3d/props/wayfinding_sign_blank.glb",
+      "png": "assets/village-3d/props/wayfinding_sign_blank.png",
+      "webp": "assets/village-3d/props/wayfinding_sign_blank.webp",
+      "bytes": {
+        "glb": 150332,
+        "png": 336279,
+        "webp": 6250
+      },
+      "sha256": {
+        "glb": "7eb4b3d9f7f6d5f6705d95bb22ef0790d23e5ea1237d717f9117e863cf7692f5",
+        "png": "5a6f1c149ab6aefdeea4352e0436dc57a03b74c36954d7c3c1d5efc02daf7418"
+      },
+      "pngSize": [
+        1024,
+        1024
+      ],
+      "webpSize": [
+        160,
+        160
+      ]
+    }
+  ]
+}

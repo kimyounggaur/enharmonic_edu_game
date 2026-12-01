@@ -3,3 +3,5 @@ shots/
 *.tar.gz
 tools/fragments/
 dist/_qa.html
+
+dist/
