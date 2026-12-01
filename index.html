@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>두 이름의 음악 마을</title>
+<meta name="theme-color" content="#173e50">
+<link rel="preload" as="image" href="assets/village-3d/backgrounds/village_painted_background.webp">
 <style>
 :root{
   --counter:#e8eef2; --panel:#ffffff; --line:#cbd6de; --ink:#1a2630; --ink-2:#4b5b68;
@@ -244,6 +246,9 @@ body.text-large #houses{max-height:90px}
 #streetAnnounce{position:fixed;top:0;left:0}
 /* -- 스타일 끝 -- */
 </style>
+<link rel="stylesheet" href="remaster.css">
+<link rel="stylesheet" href="world3d.css">
+
 </head>
 <body>
 <div id="app" data-mode="base">
@@ -291,7 +296,7 @@ body.text-large #houses{max-height:90px}
   <ol id="testList"></ol>
 </div>
 <div class="sheet" id="closing" hidden>
-  <h2>배달을 마쳤어요</h2>
+  <div class="completion-art" aria-hidden="true"><img src="assets/village-3d/props/parcel.webp" alt=""><img src="assets/village-3d/props/delivery_stamp.webp" alt=""></div><h2>배달을 마쳤어요</h2>
   <p id="closeSum"></p>
   <p id="closeNote"></p>
   <ol id="closeList"></ol>
@@ -300,17 +305,22 @@ body.text-large #houses{max-height:90px}
 </div>
 <div class="sheet" id="mapScreen" hidden>
   <h2>두 이름의 음악 마을</h2>
+  <div class="map-panorama"><img src="assets/village-3d/backgrounds/01_village_sky_panorama.webp" alt="" loading="lazy"><button type="button" data-world-open>마을 둘러보기</button></div>
   <p id="mapNote"></p>
   <button type="button" id="mapResume" hidden></button>
   <ol id="mapList"></ol>
   <p id="mapTests"></p>
 </div>
 <div class="sheet village-sheet" id="titleScreen" hidden aria-label="두 이름의 음악 마을">
-  <div class="title-art" aria-hidden="true"></div><p class="eyebrow">주소는 달라도, 같은 집이에요</p>
-  <h1>두 이름의<br>음악 마을</h1><p>편지를 배달하며 같은 소리의<br>다른 이름을 만나 봐요.</p>
-  <button type="button" id="startBtn">배달 시작</button>
-  <div class="title-tools"><button type="button" id="titleBook" class="is-plain">주소록</button><button type="button" id="titleFree" class="is-plain">자유 마을</button><button type="button" id="titleSettings" class="is-plain">설정</button></div>
-  <p class="small-note">서두르지 않아도 괜찮아요. 한 칸씩 가 봐요.</p>
+  <div class="title-copy">
+    <p class="eyebrow">주소는 달라도, 같은 집이에요</p>
+    <h1>두 이름의<br>음악 마을</h1>
+    <p class="title-description">편지를 배달하며 같은 소리의<br>다른 이름을 만나 봐요.</p>
+    <button type="button" id="startBtn">배달 시작</button>
+    <div class="title-tools"><button type="button" id="titleBook" class="is-plain">주소록</button><button type="button" id="titleFree" class="is-plain">자유 마을</button><button type="button" id="titleSettings" class="is-plain">설정</button></div>
+    <button class="tour-link" type="button" data-world-open>마을 둘러보기</button>
+  </div>
+  <div class="title-art village-world" data-model="assets/village-3d/backgrounds/village_painted_background.glb" aria-label="입체 음악 마을"></div>
 </div>
 <div id="mapExtras" hidden><div class="map-nav"><button type="button" id="mapBack" data-close class="is-plain">뒤로</button><button type="button" id="mapSettings" class="is-plain">설정</button></div><div id="futureDays"><p>6단 화음 가족 이사 · 준비 중</p><p>7단 문맥에 맞는 주소 · 준비 중</p></div></div>
 <div class="sheet village-sheet" id="soundCheck" hidden>
@@ -319,7 +329,7 @@ body.text-large #houses{max-height:90px}
   <button type="button" id="soundAgain">다시 듣기</button><div class="sheet-actions"><button type="button" id="soundYes">들려요</button><button type="button" id="soundNo" class="is-plain">안 들려요</button><button type="button" id="soundSkip" class="is-plain" hidden>그냥 시작</button></div>
 </div>
 <div class="sheet village-sheet scrolling" id="bookScreen" hidden>
-  <div class="sheet-head"><button type="button" id="bookBack" data-close class="is-plain">뒤로</button><h2 tabindex="-1">마을 주소록</h2><span></span></div>
+  <div class="sheet-head"><button type="button" id="bookBack" data-close class="is-plain">뒤로</button><h2 tabindex="-1"><img class="heading-art" src="assets/village-3d/props/address_book.webp" alt="">마을 주소록</h2><span></span></div>
   <p id="bookCount"></p><p id="bookRouteText" role="status">문패를 누르면 출발 집과 걸음을 볼 수 있어요.</p><svg id="bookWalk" viewBox="0 0 280 44" aria-hidden="true"></svg>
   <div id="bookHouses"></div><section class="book-section"><h3>알아 두기</h3><div id="bookKnow"></div></section>
   <section class="book-section"><h3>발견 장면 다시 보기</h3><div id="bookScenes"></div></section>
@@ -1706,10 +1716,10 @@ atBoot(35, () => {
 atBoot(94, () => { Object.assign(window.__twn, { openBook, openFree, openSettings, startReview, reviewPlan, reviewMaterial, bookRows, requestDay }); });
 
 // P28~P31: 그림은 기존 집 노드 위에 한 번만 얹고, 상태 표시는 클래스로 바꾼다.
-const TOWN_WHITE = '<svg class="house-art" viewBox="0 0 60 120" preserveAspectRatio="none" aria-hidden="true"><path d="M3 31L30 9l27 22v5H3Z" fill="#607f91"/><path d="M8 35h44v56H8Z" fill="#f5eee0"/><path d="M25 58h13v33H25Z" fill="#c0d3d9" stroke="#758d9a" stroke-width="1.4"/><path d="M14 43h10v12H14Zm23 0h10v12H37Z" fill="#fffdf8" stroke="#758d9a" stroke-width="1.4"/><path d="M19 43v12m-5-6h10m18-6v12m-5-6h10" stroke="#758d9a" stroke-width="1"/><path d="M13 27l17-13 17 13" fill="none" stroke="#8fa8b5" stroke-width="2"/><circle cx="34" cy="75" r="1.4" fill="#607f91"/></svg>';
-const TOWN_BLACK = '<svg class="house-art" viewBox="0 0 40 72" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20L20 3l18 17v6H2Z" fill="#4e6879"/><path d="M6 26h28v44H6Z" fill="#26323d"/><path d="M11 31h7v10h-7Zm12 0h7v10h-7Z" fill="#f0d998"/><path d="M16 48h10v22H16Z" fill="#607f91"/><path d="M8 24h24" stroke="#8fa8b5" stroke-width="1.3"/></svg>';
+const TOWN_WHITE = '<img class="house-art" src="assets/village-3d/ui/white-key-house.webp" alt="" aria-hidden="true" draggable="false">';
+const TOWN_BLACK = '<img class="house-art" src="assets/village-3d/ui/black-key-house.webp" alt="" aria-hidden="true" draggable="false">';
 const COURIER_ART = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 26h4v-5H9Zm7 0h4v-5h-4Z" fill="#26323d"/><path class="courier-coat" d="M7 16q7-5 14 0l1 7H6Z" fill="#17627e" stroke="#26323d" stroke-width="1"/><path d="M6 15l4 4m11-4-3 4" fill="none" stroke="#26323d" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="9" r="6" fill="#f0d2af" stroke="#26323d" stroke-width="1"/><path d="M7 7q1-7 7-6t7 6Z" fill="#17627e" stroke="#26323d" stroke-width="1"/><path d="M6 7h17" stroke="#26323d" stroke-width="2"/><path d="M12 5h4" stroke="#ffd35c" stroke-width="1.6"/><circle class="courier-eye" cx="12" cy="10" r=".7"/><circle class="courier-eye" cx="16" cy="10" r=".7"/><path class="courier-mouth" d="M12 13q2 2 4 0" fill="none" stroke="#26323d" stroke-width="1"/><path d="M18 15h8v7h-8Z" fill="#e5c799" stroke="#26323d" stroke-width="1"/><path d="M19 16l3 2 3-2" fill="none" stroke="#776952" stroke-width=".8"/></svg>';
-const TITLE_TOWN = '<svg viewBox="0 0 380 180" aria-hidden="true"><path d="M0 135q90-35 190 0t190 0v45H0Z" fill="#c4d9d3"/><path d="M22 147h337" stroke="#8aa6ae" stroke-width="10" stroke-linecap="round"/><g fill="#fffdf8" stroke="#607f91" stroke-width="2"><path d="M36 73h54v69H36Z"/><path d="M137 57h72v85h-72Z"/><path d="M258 74h62v68h-62Z"/></g><g fill="#607f91"><path d="M29 73l34-30 34 30Z"/><path d="M128 58l45-39 45 39Z"/><path d="M250 75l39-34 39 34Z"/></g><g fill="#26323d"><path d="M94 95h35v47H94Z"/><path d="M218 90h34v52h-34Z"/></g><g fill="#4e6879"><path d="M90 95l21-20 22 20Z"/><path d="M214 90l21-20 21 20Z"/></g><g fill="#c0d3d9" stroke="#607f91" stroke-width="1.5"><path d="M47 85h12v17H47Zm21 0h12v17H68Zm81-15h16v19h-16Zm33 0h16v19h-16Zm87 16h15v17h-15Zm23 0h15v17h-15Z"/><path d="M57 115h15v27H57Zm107-8h20v35h-20Zm117 8h19v27h-19Z"/></g><g fill="#f0d998"><path d="M102 107h7v12h-7Zm13 0h7v12h-7Zm112-5h7v12h-7Zm12 0h7v12h-7Z"/></g><g fill="none" stroke="#17627e" stroke-width="2" stroke-dasharray="3 4"><path d="M62 159q53-30 111 0t116 0"/></g><g transform="translate(322 115)"><path d="M0 3h23v15H0Z" fill="#fffdf8" stroke="#17627e" stroke-width="2"/><path d="M0 3l11 9L23 3" fill="none" stroke="#17627e" stroke-width="2"/><path d="M10 18v21" stroke="#607f91" stroke-width="3"/></g><g fill="#fff" opacity=".85"><path d="M33 27q0-10 10-10 5-12 17-5 13-5 16 8 10 0 11 9H33Z"/><path d="M264 23q1-9 11-9 8-11 18-2 13-2 14 11Z"/></g><g transform="translate(170 134)"><path d="M0 0h18v13H0Z" fill="#fffdf8" stroke="#17627e" stroke-width="1.4"/><path d="M0 0l9 7 9-7" fill="none" stroke="#17627e" stroke-width="1.4"/></g></svg>';
+const TITLE_TOWN = '<img class="world-fallback" src="assets/village-3d/backgrounds/village_painted_background.webp" alt="" draggable="false">';
 const TUTORIAL_LINES = [
   '소리가 나는지 확인하고 배달을 시작해요.',
   '밝게 표시한 집을 눌러요. 아직 배달한 것은 아니에요.',
@@ -1847,6 +1857,27 @@ atBoot(65, () => {
   if (sound) sound.querySelectorAll('button').forEach((b) => { if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', b.textContent.trim()); });
 });
 
+
+
+// Remaster imagery follows the same state and input nodes as the delivery engine.
+onPaint(98, () => {
+  document.body.dataset.screen = S.screen;
+  if (S.screen === 'map') {
+    const places = ['village-post-office', 'white-key-house', 'black-key-house', 'music-shop', 'postal-sorting-house', 'village-post-office'];
+    $('mapList').querySelectorAll('button[data-d]').forEach((button, index) => {
+      if (!button.querySelector('.day-art')) button.insertAdjacentHTML('afterbegin', '<img class="day-art" src="assets/village-3d/buildings/' + places[index % places.length] + '.webp" alt="" loading="lazy">');
+    });
+  }
+  if (S.screen === 'book') $('bookHouses').querySelectorAll('.book-house').forEach((house) => {
+    if (!house.querySelector('.book-house-art')) house.insertAdjacentHTML('afterbegin', '<img class="book-house-art" src="assets/village-3d/buildings/' + (house.classList.contains('is-black') ? 'black-key-house' : 'white-key-house') + '.webp" alt="" loading="lazy">');
+  });
+});
+atBoot(70, () => {
+  document.querySelectorAll('[data-world-open]').forEach((button) => button.addEventListener('click', () => {
+    if (window.VillageWorld) window.VillageWorld.open();
+    else document.dispatchEvent(new CustomEvent('village-world-open'));
+  }));
+});
 
 // -- 10 끝 --
 
@@ -2622,5 +2653,6 @@ function boot() { BOOT.sort((a, b) => a[0] - b[0]).forEach((b) => b[1]()); rende
 // -- 12 끝 --
 boot();
 </script>
+<script type="module" src="world3d.js"></script>
 </body>
 </html>

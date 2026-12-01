@@ -1,0 +1,67 @@
+/* All scene styles stay inside the village scene or its own modal dialog. */
+.village-world, .world3d-stage { position:relative; isolation:isolate; overflow:hidden; }
+.village-world-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; }
+.world-ready > .village-world-canvas { opacity:1; }
+.village-world > img, .world3d-stage > img { width:100%; height:100%; object-fit:contain; display:block; }
+.world-ready > img { visibility:hidden; }
+.village-world > .village-world-canvas { pointer-events:none; }
+.world3d-is-open { overflow:hidden!important; }
+.world3d-dialog {
+  --world-ink:#173a4b; --world-line:#bbd0d8; --world-paper:#fcfcf6;
+  width:min(1120px,calc(100vw - 32px)); height:min(900px,calc(100dvh - 32px));
+  max-width:none; max-height:none; margin:auto; padding:20px; border:1px solid #9bb7c3;
+  border-radius:24px; background:var(--world-paper); color:var(--world-ink);
+  box-shadow:0 24px 90px #102d4460; overflow:hidden; overscroll-behavior:contain;
+  font:16px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+.world3d-dialog[open] { display:grid; grid-template-rows:auto auto auto minmax(100px,1fr) auto; gap:12px; }
+.world3d-dialog::backdrop { background:#122d47bb; backdrop-filter:blur(6px); }
+.world3d-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.world3d-heading h2 { margin:0; font-size:1.35rem; line-height:1.25; }
+.world3d-dialog button, .world3d-dialog select {
+  font:inherit; color:var(--world-ink); min-height:44px; border:1px solid var(--world-line);
+  background:white; border-radius:12px; padding:8px 14px; cursor:pointer;
+}
+.world3d-dialog button:hover { background:#edf5f6; }
+.world3d-dialog button:focus-visible, .world3d-dialog select:focus-visible, .world3d-dialog canvas:focus-visible {
+  outline:3px solid #176a88; outline-offset:3px;
+}
+.world3d-dialog .world3d-close { min-width:68px; background:#193f50; border-color:#193f50; color:white; font-weight:700; }
+.world3d-scene-tabs { display:flex; flex-wrap:wrap; gap:8px; }
+.world3d-scene-tabs button { flex:1; white-space:nowrap; }
+.world3d-scene-tabs button[aria-pressed="true"] { background:#ddecf1; border-color:#27697e; color:#16485a; font-weight:750; }
+.world3d-picker { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.9rem; }
+.world3d-picker select { max-width:70%; min-width:min(230px,60%); }
+.world3d-stage { min-height:0; border:1px solid #c4dce1; border-radius:18px; background:linear-gradient(#cde8ee,#edf6f4 75%,#e2ebe1); }
+.world3d-stage .village-world-canvas { touch-action:none; cursor:grab; }
+.world3d-stage .village-world-canvas:active { cursor:grabbing; }
+.world3d-bottom { display:grid; gap:10px; }
+.world3d-model-title { margin:0; text-align:center; font-size:1rem; font-weight:700; }
+.world3d-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; }
+.world3d-actions button { font-size:.9rem; }
+.world3d-status { min-height:1.4em; margin:0; text-align:center; font-size:.875rem; color:#465f69; }
+@media(max-width:600px) {
+  .world3d-dialog { width:100vw; height:100dvh; border:0; border-radius:0; padding:12px; }
+  .world3d-dialog[open] { gap:9px; }
+  .world3d-heading h2 { font-size:1.2rem; }
+  .world3d-scene-tabs { gap:6px; }
+  .world3d-scene-tabs button { min-width:calc(50% - 6px); padding:7px 8px; font-size:.9rem; }
+  .world3d-picker { gap:8px; font-size:.875rem; }
+  .world3d-picker select { padding:7px 8px; }
+  .world3d-actions { gap:5px; }
+  .world3d-actions button { padding:6px 9px; font-size:.825rem; }
+  .world3d-status { font-size:.8125rem; }
+}
+@media(max-height:560px) and (min-width:601px) {
+  .world3d-dialog { width:100vw; height:100dvh; border-radius:0; padding:10px 16px; }
+  .world3d-dialog[open] { grid-template-columns:180px 1fr; grid-template-rows:auto minmax(0,1fr) auto; gap:8px 14px; }
+  .world3d-heading { grid-column:1/-1; }
+  .world3d-scene-tabs { grid-column:1; grid-row:2; flex-direction:column; align-self:start; }
+  .world3d-scene-tabs button { flex:none; }
+  .world3d-picker { grid-column:1; grid-row:3; flex-direction:column; align-items:stretch; }
+  .world3d-picker select { max-width:100%; min-width:0; }
+  .world3d-stage { grid-column:2; grid-row:2; }
+  .world3d-bottom { grid-column:2; grid-row:3; gap:5px; }
+  .world3d-model-title { display:none; }
+}
+@media(max-width:600px){.world3d-dialog{overflow-y:auto}}

@@ -4,7 +4,7 @@
 
 ## 실행
 
-`index.html` 하나를 브라우저에서 열면 실행됩니다. 빌드·의존성 설치·외부 글꼴·외부 그림·오디오 파일이 필요하지 않습니다. 소리는 첫 조작 뒤 Web Audio로 합성합니다. 학습 기록은 브라우저에 저장되며 저장소를 사용할 수 없으면 메모리에 유지합니다.
+정적 웹 서버에서 프로젝트 폴더를 열면 실행됩니다. `node tools/build.mjs`로 `dist/`에 배포 파일을 모을 수 있습니다. 게임은 로컬 3D 모델과 화면용 이미지를 사용하며, Three.js·GLTFLoader·OrbitControls 번들은 `assets/vendor/`에 포함되어 있습니다. 소리는 첫 조작 뒤 Web Audio로 합성합니다. 학습 기록은 브라우저에 저장되며 저장소를 사용할 수 없으면 메모리에 유지합니다.
 
 ## 구성
 
@@ -20,6 +20,11 @@
 
 ## 배포
 
-정적 배포 파일은 `index.html` 하나입니다. 이 작업의 실행 주소와 배포 상태는 `docs/post-gate-report.md`에 기록합니다. GitHub 저장소에 원본과 Vercel 배포 제외 설정을 포함합니다.
+정적 배포 파일은 `index.html`, `remaster.css`, `world3d.css`, `world3d.js`, `assets/`입니다. 이 작업의 실행 주소와 배포 상태는 `docs/post-gate-report.md`에 기록합니다. GitHub 저장소에 원본과 Vercel 배포 제외 설정을 포함합니다.
 
 실기기 음질·iPhone Safari/Android Chrome·VoiceOver/TalkBack·강사 및 학습자 검수는 별도이며, 자동 검증으로 대체하지 않았습니다.
+
+
+## 3D 리마스터
+
+시작 화면과 ‘마을 둘러보기’는 실제 GLB를 그립니다. 마을 풍경 4종과 건물·소품 15종을 돌리고 확대할 수 있습니다. 배달 화면은 같은 모델의 WebP 렌더를 사용하며, 음높이 좌표·문패 텍스트·판정·배달 기록은 기존 엔진을 사용합니다. WebGL을 사용할 수 없으면 장면 사진을 표시합니다. 에셋 원본 GLB와 PNG 및 출처별 해시는 `assets/village-3d/manifest.json`에 있습니다.
